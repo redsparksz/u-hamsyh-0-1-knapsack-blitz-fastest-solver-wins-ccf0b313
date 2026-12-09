@@ -81,7 +81,9 @@ def _mitm(items, W):
     return best
 
 def main():
-    names = os.listdir('/input')
+    in_dir = os.environ.get('MAKEFUN_INPUT_DIR', '/input')
+    out_dir = os.environ.get('MAKEFUN_OUTPUT_DIR', '/output')
+    names = os.listdir(in_dir)
     inp = None
     for name in names:
         if name.endswith('.in'):
@@ -89,7 +91,7 @@ def main():
             break
     if inp is None:
         inp = names[0]
-    with open('/input/' + inp, 'rb') as f:
+    with open(os.path.join(in_dir, inp), 'rb') as f:
         data = f.read().split()
     nums = list(map(int, data))
     if not nums:
@@ -171,8 +173,8 @@ def main():
                 a2 = _pareto(items, W, cap=10000)
                 answers.append(a2 if a2 is not None else _cap_dp(items, min(W, sum_w)) if W <= 2000000 else 0)
     out_id = inp[:-3] if inp.endswith('.in') else inp
-    os.makedirs('/output', exist_ok=True)
-    with open('/output/' + out_id + '.out', 'w') as f:
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, out_id + '.out'), 'w') as f:
         if answers:
             f.write('\n'.join(map(str, answers)) + '\n')
 
